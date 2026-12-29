@@ -134,9 +134,11 @@
 .tri-queue button[aria-selected="true"] {
   background: var(--hover);
   box-shadow: inset 3px 0 var(--solid);
+  /* Switch the selected background with its text when the theme changes. */
+  transition: none;
 }
 .tri-queue button[aria-selected="true"] strong {
-  color: var(--blue);
+  color: var(--ink);
 }
 .tri-queue code {
   grid-column: 2/-1;
