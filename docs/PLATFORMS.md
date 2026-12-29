@@ -24,7 +24,7 @@ npm run verify:native
 
 要在全部检查通过后构建本机测试包，可将最后一条换成 `npm run verify:native -- --bundle`。该选项在 macOS 上为应用临时签名，不生成预发布 ZIP。以下命令均在对应目标系统上执行。
 
-仓库提供一份[可选的 GitHub Actions 模板](ci/github-actions.yml)。模板保存在文档目录，当前未启用。上述命令在本机运行。
+[Desktop CI](../.github/workflows/ci.yml) 在推送到 `main` 或发起拉取请求时检查 macOS、Windows 和 Ubuntu。手动运行时可选择生成保留 7 天的测试包。测试包不会自动发布到 Releases，原生桌面交互的验证范围见上表。
 
 ## Apple Silicon macOS
 
