@@ -30,6 +30,8 @@
     "active": true,
     "targets": "all",
     "category": "DeveloperTool",
+    "shortDescription": "Offline file comparison and merge tool",
+    "longDescription": "Compare code, folders, Git revisions and structured files locally. Preview selected edits or resolve three-way merge conflicts.",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
