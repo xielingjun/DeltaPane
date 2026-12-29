@@ -18,9 +18,9 @@ npm run tauri dev
 
 `src/` 是 React 界面，`crates/core/` 包含比较和文件操作逻辑，`src-tauri/` 负责桌面命令与系统集成。单独运行 Vite 无法测试原生文件操作。参见[架构说明](ARCHITECTURE.md)。
 
-## 持续集成模板
+## 持续集成
 
-[GitHub Actions 模板](docs/ci/github-actions.yml) 仅供参考，当前仓库没有启用自动任务。模板包含 macOS、Ubuntu 和 Windows 检查。手动运行时可以额外选择生成保留 7 天的测试包。模板不会创建发布版本。启用前请在自己的仓库复核运行器、权限和费用，确认后将模板复制为 `.github/workflows/ci.yml`，并在仓库设置中允许 Actions。
+[Desktop CI](.github/workflows/ci.yml) 在推送到 `main` 或发起拉取请求时检查 macOS、Ubuntu 和 Windows。要生成三个平台的测试包，请打开 [Actions](https://github.com/xielingjun/DeltaPane/actions/workflows/ci.yml)，选择 **Run workflow** 并勾选打包选项。测试包保留 7 天，不会自动发布到 Releases。
 
 ## 提交前检查
 
@@ -55,6 +55,6 @@ Keep pull requests focused. Describe the user-visible change, tests run and any 
 Browser and full checks require Chrome or Playwright Chromium. The browser suite uses a local Rust bridge and temporary files. Check native menus, Finder Services and OS dialogs on the target platform. Edit [translation sources](docs/TRANSLATIONS.md) in TypeScript and include the regenerated catalogs in your change.
 
 
-## Optional CI template
+## Continuous integration
 
-The [GitHub Actions template](docs/ci/github-actions.yml) is inactive. It defines checks for macOS, Ubuntu and Windows. An optional manual run can retain test packages for seven days. The template cannot publish a release. Before opting in on your own repository, review the runners, permissions and costs. Copy the template to `.github/workflows/ci.yml` and allow Actions in the repository settings.
+[Desktop CI](.github/workflows/ci.yml) checks macOS, Ubuntu and Windows on pushes to `main` and on pull requests. To build test packages for all three platforms, select **Run workflow** in [Actions](https://github.com/xielingjun/DeltaPane/actions/workflows/ci.yml) and enable the packaging option. Artifacts are retained for seven days. This workflow does not publish releases.
