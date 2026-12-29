@@ -75,7 +75,7 @@ jobs:
       - name: Lint Rust targets
         run: cargo clippy --locked --workspace --all-targets -- -D warnings
       - name: Test the Rust workspace
-        run: cargo test --locked --workspace --all-targets
+        run: cargo test --locked --workspace --all-targets --no-fail-fast
       - name: Build the native application with embedded assets
         run: cargo build --locked -p deltapane --features custom-protocol
 
@@ -116,7 +116,7 @@ jobs:
           if ($version -notmatch '^(\d+\.\d+\.\d+)(?:[-+].*)?$') { throw "Unexpected version $version" }
           $config = Join-Path $env:RUNNER_TEMP 'windows-version.json'
           @{ version = $Matches[1] } | ConvertTo-Json | Set-Content -Encoding utf8NoBOM $config
-          npm run tauri build -- --ci --config $config --bundles nsis -- --locked
+          npm.cmd run tauri build -- --ci --config "$config" --bundles nsis -- --locked
       - name: Retain the test package
         if: github.event_name == 'workflow_dispatch' && inputs.bundle
         uses: actions/upload-artifact@v6
