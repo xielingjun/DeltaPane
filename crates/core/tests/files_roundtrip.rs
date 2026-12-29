@@ -138,6 +138,30 @@ fn guarded_create_and_replace_leave_only_target() {
 }
 
 #[test]
+fn guarded_replace_keeps_open_readers_on_the_original_file() {
+    use std::io::Read;
+
+    let dir = tempdir().unwrap();
+    let path = dir.path().join("shared.txt");
+    let initial = save(&path, "before", "UTF-8", None).unwrap();
+    let mut reader = fs::File::open(&path).unwrap();
+    let updated = save(&path, "after!", "UTF-8", Some(&initial.hash)).unwrap();
+    let mut previous = String::new();
+    reader.read_to_string(&mut previous).unwrap();
+    assert_eq!(previous, "before");
+    assert_eq!(fs::read_to_string(&path).unwrap(), "after!");
+    assert_eq!(updated.path, path.to_str().unwrap());
+    assert_eq!(fs::read_dir(dir.path()).unwrap().count(), 1);
+    #[cfg(windows)]
+    {
+        use std::os::windows::fs::MetadataExt;
+        const FILE_ATTRIBUTE_TEMPORARY: u32 = 0x100;
+        let attrs = fs::metadata(&path).unwrap().file_attributes();
+        assert_eq!(attrs & FILE_ATTRIBUTE_TEMPORARY, 0);
+    }
+}
+
+#[test]
 fn rejects_directory_and_busy_destination() {
     let dir = tempdir().unwrap();
     assert_eq!(read(dir.path()).unwrap_err(), "FILE_TYPE");

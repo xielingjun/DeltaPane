@@ -345,7 +345,7 @@ fn install(
         check_locked(file, &path, expected)?;
         check_mode(&file.metadata().map_err(io_err)?, modes.0)?;
         beneath(target, name, false)?;
-        out.persist(&path).map_err(|e| io_err(e.error))?;
+        files::replace_locked(out, &path).map_err(io_err)?;
     } else {
         beneath(target, name, false)?;
         out.persist_noclobber(&path).map_err(|e| io_err(e.error))?;

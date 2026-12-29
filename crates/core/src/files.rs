@@ -316,6 +316,26 @@ fn encode<'a>(text: &'a str, encoding: &str) -> Result<Cow<'a, [u8]>, String> {
     Ok(result)
 }
 
+/// Replace a verified destination while the caller still holds its lock.
+#[cfg(not(windows))]
+pub(crate) fn replace_locked(temp: NamedTempFile, path: &Path) -> io::Result<()> {
+    temp.persist(path).map(|_| ()).map_err(|e| e.error)
+}
+
+#[cfg(windows)]
+pub(crate) fn replace_locked(temp: NamedTempFile, path: &Path) -> io::Result<()> {
+    // tempfile uses MoveFileExW, which cannot replace our open destination.
+    // std::fs::rename can fall back to FileRenameInfoEx on Windows. Keep the
+    // original locked until that operation finishes, even on failure.
+    // keep() clears FILE_ATTRIBUTE_TEMPORARY and transfers cleanup to us.
+    let source = temp.into_temp_path().keep().map_err(|e| e.error)?;
+    if let Err(error) = fs::rename(&source, path) {
+        let _ = fs::remove_file(&source);
+        return Err(error);
+    }
+    Ok(())
+}
+
 /// Write a flushed sibling file first. None uses a no-clobber install. Some
 /// requires the existing file to have the confirmed fingerprint. The OS lock
 /// serializes cooperating writers. External apps that ignore advisory locks
@@ -332,6 +352,17 @@ pub fn save(
         .parent()
         .filter(|p| !p.as_os_str().is_empty())
         .unwrap_or(Path::new("."));
+    // tempfile passes names directly to Win32. Get an extended-length
+    // parent for deep paths without resolving the final component (a link
+    // there must still be rejected). Keep the original spelling for the UI.
+    #[cfg(windows)]
+    let windows_parent = parent.canonicalize().map_err(io_error)?;
+    #[cfg(windows)]
+    let parent = windows_parent.as_path();
+    #[cfg(windows)]
+    let destination = parent.join(path.file_name().ok_or("FILE_PATH")?);
+    #[cfg(windows)]
+    let path = destination.as_path();
     let mut temp = NamedTempFile::new_in(parent).map_err(io_error)?;
     temp.write_all(&data).map_err(io_error)?;
     temp.as_file().sync_all().map_err(io_error)?;
@@ -359,7 +390,7 @@ pub fn save(
                 .set_permissions(fs::Permissions::from_mode(mode))
                 .map_err(io_error)?;
         }
-        temp.persist(path).map_err(|error| io_error(error.error))?;
+        replace_locked(temp, path).map_err(io_error)?;
     } else {
         temp.persist_noclobber(path)
             .map_err(|error| io_error(error.error))?;
