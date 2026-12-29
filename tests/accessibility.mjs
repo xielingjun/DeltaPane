@@ -2,6 +2,21 @@ import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 const axePath = createRequire(import.meta.url).resolve("axe-core/axe.min.js");
 
+// Inspect the final theme and layout even on slower runners. Avoid waiting
+// for unrelated, potentially infinite animations such as the progress spinner.
+async function waitForTransitions(page) {
+  await page.evaluate(async () => {
+    await new Promise(requestAnimationFrame);
+    await document.fonts.ready;
+    await Promise.allSettled(
+      document
+        .getAnimations()
+        .filter((a) => a instanceof CSSTransition)
+        .map((a) => a.finished),
+    );
+  });
+}
+
 export async function auditViews({
   load,
   current,
@@ -34,7 +49,7 @@ export async function auditViews({
             dark ? "dark" : "light",
             english ? "en" : "zh",
           ].join("-");
-          await page.waitForTimeout(160);
+          await waitForTransitions(page);
           assert.ok(
             await page
               .locator(".app-header nav button")
@@ -284,14 +299,8 @@ export async function auditExtra(page, name) {
   if (!extendedViews.has(name)) return;
   if (!(await page.evaluate(() => !!window.axe)))
     await page.addScriptTag({ path: axePath });
+  await waitForTransitions(page);
   const result = await page.evaluate(async () => {
-    await Promise.allSettled(
-      document
-        .getAnimations()
-        .filter((a) => a instanceof CSSTransition)
-        .map((a) => a.finished),
-    );
-
     const r = await window.axe.run(document, {
       runOnly: {
         type: "tag",

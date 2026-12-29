@@ -46,12 +46,35 @@ export async function codeReview({
       for (let i = 0; i < 5; i++) await new Promise(requestAnimationFrame);
     });
   const aligned = async (selector) => {
-    await stable();
-    const y = await page
-      .locator(selector)
-      .evaluateAll((els) => els.map((x) => x.getBoundingClientRect().top));
-    assert.equal(y.length, 2, selector);
-    assert.ok(Math.abs(y[0] - y[1]) < 1, selector + " " + y);
+    // CodeMirror measures the two virtual viewports independently. A mounted
+    // widget may have no layout box yet, especially after folding 50k lines.
+    // Require five consecutive stable frames with both sides laid out.
+    const { boxes, frames } = await page.evaluate(async (selector) => {
+      const deadline = performance.now() + 4000;
+      let boxes = [];
+      let frames = 0;
+      do {
+        await new Promise(requestAnimationFrame);
+        const previous = boxes;
+        boxes = Array.from(document.querySelectorAll(selector), (el) => {
+          const { top, width, height } = el.getBoundingClientRect();
+          return { top, width, height };
+        });
+        if (
+          boxes.length !== 2 ||
+          boxes.some(({ width, height }) => width === 0 || height === 0) ||
+          Math.abs(boxes[0].top - boxes[1].top) >= 1
+        ) {
+          frames = 0;
+        } else if (boxes.every((b, i) => previous[i]?.top === b.top)) {
+          frames++;
+        } else {
+          frames = 1;
+        }
+      } while (frames < 5 && performance.now() < deadline);
+      return { boxes, frames };
+    }, selector);
+    assert.equal(frames, 5, selector + " " + JSON.stringify(boxes));
   };
   const fits = async () =>
     assert.ok(
