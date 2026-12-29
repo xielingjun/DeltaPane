@@ -86,7 +86,8 @@ const check = (dir) => {
     }
   }
 };
-run("lipo", "-verify_arch", "arm64", join(app, binary));
+// Xcode 16 consumes all arguments after -verify_arch as architecture names.
+run("lipo", join(app, binary), "-verify_arch", "arm64");
 for (const name of [
   "LICENSE",
   "THIRD_PARTY_NOTICES.md",
