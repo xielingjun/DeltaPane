@@ -1,0 +1,572 @@
+.tri,
+.tri-review,
+.tri-output,
+.tri-pane,
+.tri-work aside {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+.tri {
+  flex: 1;
+}
+.tri-tools label,
+.tri-tools select,
+.tri-caption,
+.tri-work aside > strong,
+.encoding {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.tri-tools .primary svg,
+.tri-caption .primary svg {
+  color: inherit;
+}
+.tri-tools label {
+  color: var(--muted);
+  font-size: 13px;
+}
+.tri-tools select,
+.encoding select {
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  height: 31px;
+  padding: 0 8px;
+  min-width: 86px;
+  cursor: pointer;
+}
+.tri-tools .primary {
+  margin-left: 8px;
+  padding: 0 16px;
+}
+.tri-files,
+.tri-panes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.tri-files {
+  border-bottom: 1px solid var(--line);
+}
+.tri-files button {
+  gap: 10px;
+  height: 45px;
+  border-radius: 0;
+  min-width: 0;
+  padding: 0 17px;
+  justify-content: start;
+}
+.tri-files button + button,
+.tri-pane + .tri-pane {
+  border-left: 1px solid var(--line);
+}
+.tri-files svg,
+.tri-tools label {
+  color: var(--ink);
+}
+.tri-files span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.tri-files b,
+.tri-queue strong,
+.tri-queue code {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tri-work {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 216px minmax(0, 1fr);
+}
+.tri-work aside {
+  border-right: 1px solid var(--line);
+  background: var(--panel);
+}
+.tri-caption,
+.tri-work aside > strong {
+  flex: none;
+  height: 46px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+.tri-work aside > strong {
+  justify-content: space-between;
+  padding-left: 19px;
+}
+.tri-work aside > strong span,
+.tri-caption span,
+.tri-queue span {
+  color: var(--muted);
+  font-weight: 400;
+}
+.tri-queue {
+  flex: 1;
+  overflow: auto;
+}
+.tri-queue button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  position: absolute;
+  width: 100%;
+  height: 66px;
+  gap: 3px 7px;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 10px 14px;
+  justify-items: start;
+  font-size: 13px;
+}
+.tri-queue svg {
+  width: 16px;
+  height: 16px;
+  color: var(--ink);
+}
+.tri-queue .unresolved svg {
+  color: var(--danger);
+}
+.tri-queue button[aria-selected="true"] {
+  background: var(--hover);
+  box-shadow: inset 3px 0 var(--solid);
+}
+.tri-queue button[aria-selected="true"] strong {
+  color: var(--blue);
+}
+.tri-queue code {
+  grid-column: 2/-1;
+  max-width: 100%;
+  font: 12px var(--mono);
+  color: var(--muted);
+}
+.tri-panes {
+  flex: 1;
+  min-height: 0;
+}
+.tri-pane .tri-caption {
+  justify-content: space-between;
+  background: var(--panel);
+}
+.tri-caption button {
+  height: 29px;
+}
+.tri-pane button {
+  color: var(--blue);
+}
+.tri-pane button[aria-pressed="true"] {
+  background: var(--hover);
+}
+.tri-code,
+.tri-editor {
+  font: 14px/26px var(--mono);
+  white-space: pre;
+  overflow: auto;
+  tab-size: 4;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.tri-code {
+  flex: 1;
+  min-height: 0;
+  padding: 9px 0;
+}
+.tri-line {
+  display: flex;
+  min-width: 100%;
+  width: max-content;
+  padding-right: 10px;
+  min-height: 26px;
+}
+.tri-line code {
+  font: inherit;
+}
+.tri-line span {
+  --number-gap: 12px;
+  width: 42px;
+  min-width: calc(var(--tri-digits, 0ch) + var(--number-gap) + 4px);
+  text-align: right;
+  padding-right: var(--number-gap);
+  font-size: 12px;
+  user-select: none;
+  -webkit-user-select: none;
+  color: var(--muted);
+}
+.tri-line small {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0 0 0 auto;
+  padding-left: 14px;
+}
+.tri-line em {
+  font: 13px/26px system-ui;
+  color: var(--muted);
+}
+.tri-base .marked {
+  background: var(--hover);
+}
+.tri-left .marked {
+  background: var(--old);
+}
+.tri-right .marked {
+  background: var(--new);
+}
+.tri-output {
+  height: 34%;
+  min-height: 116px;
+  border-top: 1px solid var(--line);
+}
+.tri-output .tri-caption {
+  background: var(--bar);
+}
+.tri-editor {
+  background: var(--bg);
+  color: var(--text);
+  resize: none;
+  outline-offset: -2px;
+  flex: 1;
+  min-height: 0;
+  border: 0;
+  padding: 12px 18px;
+  caret-color: var(--blue);
+}
+.tri-editor:read-only {
+  background: var(--panel);
+}
+.tri-code:focus-visible,
+.tri-queue:focus-visible,
+.tri-editor:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+@media (max-width: 1060px) {
+  .tri-work {
+    grid-template-columns: 171px minmax(0, 1fr);
+  }
+  .tri-line span {
+    --number-gap: 7px;
+    width: 32px;
+  }
+  .tri-code {
+    font-size: 13px;
+  }
+  .tri-line small {
+    padding-left: 5px;
+  }
+  .tri-caption,
+  .tri-work aside > strong {
+    height: 40px;
+    padding: 0 8px;
+    gap: 4px;
+  }
+  .tri-caption button {
+    padding: 0 6px;
+  }
+  .tri-queue button {
+    padding: 9px 10px;
+  }
+  .tri-files button {
+    gap: 6px;
+    padding: 0 10px;
+  }
+  .tri-files button svg:first-child {
+    display: none;
+  }
+  .tri .summary .push {
+    display: none;
+  }
+  .tri-editor {
+    padding: 8px 12px;
+  }
+}
+@media (max-height: 650px) {
+  .tri-files button {
+    height: 38px;
+  }
+  .tri-code {
+    line-height: 22px;
+    padding-top: 4px;
+  }
+  .tri-line {
+    min-height: 22px;
+  }
+  .tri-caption,
+  .tri-work aside > strong {
+    height: 38px;
+  }
+}
+
+.tri-output .tri-caption > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tri-output .tri-caption > strong {
+  flex: none;
+}
+.tri-syntax {
+  color: var(--blue);
+}
+.tri-dialog {
+  width: min(740px, 92vw);
+}
+.tri-dialog .dialog-body {
+  padding-top: 10px;
+  padding-bottom: 16px;
+}
+.tri-dialog p {
+  font-size: 13px;
+  margin-top: 10px;
+}
+.tri-dialog .tri-jump,
+.tri-dialog label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tri-dialog .tri-jump {
+  margin-bottom: 12px;
+}
+.tri-jump label,
+.tri-custom {
+  color: var(--muted);
+  font-size: 13px;
+}
+.tri-dialog input,
+.tri-dialog select {
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  height: 32px;
+  font: 14px var(--mono);
+  padding: 0 8px;
+}
+.tri-dialog input[type="number"] {
+  width: 88px;
+}
+.tri-dialog .tri-jump button[aria-pressed="true"] {
+  color: var(--danger);
+  background: var(--old);
+}
+.tri-options,
+.tri-issues {
+  border-block: 1px solid var(--line);
+  margin-bottom: 14px;
+  overflow: auto;
+  max-height: 32vh;
+}
+.tri-options button,
+.tri-issues button {
+  display: grid;
+  grid-template-columns: 106px minmax(0, 1fr) 42px 18px;
+  justify-items: start;
+  width: 100%;
+  height: auto;
+  min-height: 43px;
+  padding: 7px 10px;
+  border-radius: 0;
+  text-align: left;
+  font-size: 13px;
+}
+.tri-options button + button,
+.tri-issues button + button {
+  border-top: 1px solid var(--line);
+}
+.tri-options button:focus-visible,
+.tri-issues button:focus-visible {
+  outline-offset: -2px;
+}
+.tri-options button[aria-pressed="true"] {
+  background: var(--hover);
+  box-shadow: inset 3px 0 var(--solid);
+}
+.tri-options button b,
+.tri-options button svg {
+  color: var(--blue);
+}
+.tri-options code,
+.tri-issues code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  width: 100%;
+  tab-size: 4;
+  font: 14px/1.5 var(--mono);
+}
+.tri-options small,
+.tri-custom small,
+.tri-issues small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.tri-custom input {
+  flex: 1;
+  min-width: 0;
+}
+.tri-issues {
+  margin-top: 10px;
+}
+.tri-issues button {
+  grid-template-columns: 85px minmax(0, 1fr) 94px;
+}
+.tri-issues button:disabled {
+  opacity: 1;
+  cursor: text;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.tri-issues b,
+.tri-bad {
+  color: var(--danger);
+}
+@media (max-width: 1110px) {
+  .tri-tools .tri-session span {
+    display: none;
+  }
+  .tri-tools .tri-session {
+    width: 32px;
+  }
+  .tri-syntax {
+    margin-left: auto;
+  }
+}
+@media (max-width: 920px) {
+  .tri-output .tri-caption > span {
+    display: none;
+  }
+  .tri-tools {
+    padding-inline: 10px;
+  }
+  .tri-tools .primary {
+    margin-left: 2px;
+  }
+  .tri-tools .primary svg {
+    display: none;
+  }
+}
+.tri-line mark {
+  color: inherit;
+}
+.tri-left mark {
+  background: var(--old-token);
+}
+.tri-right mark {
+  background: var(--new-token);
+}
+.tri-dialog.tri-disk {
+  width: min(900px, 92vw);
+}
+.tri-disk[open] {
+  display: flex;
+  flex-direction: column;
+}
+.tri-disk .dialog-body {
+  min-height: 0;
+  overflow: auto;
+}
+.tri-disk .dialog-body > p:first-child {
+  margin-top: 0;
+}
+.tri-disk-files,
+.tri-disk-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid var(--line);
+  margin: 14px 0;
+}
+.tri-disk-files button {
+  height: 40px;
+  border-radius: 0;
+  gap: 8px;
+  justify-content: flex-start;
+}
+.tri-disk-files button + button {
+  border-inline-start: 1px solid var(--line);
+}
+.tri-disk-files button[aria-pressed="true"] {
+  background: var(--hover);
+  color: var(--blue);
+}
+.tri-disk-files button span {
+  margin-inline-start: auto;
+}
+.tri-disk-files button bdi,
+.tri-disk-route code,
+.tri-disk-grid strong {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.tri-disk-route,
+.tri-disk-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tri-disk-route code {
+  flex: 1;
+  font-family: var(--mono);
+  text-align: left;
+  direction: rtl;
+}
+.tri-disk-status {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.tri-disk-status strong {
+  color: var(--text);
+}
+.tri-disk-status span {
+  margin-inline-end: auto;
+}
+.tri-disk-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  direction: ltr;
+  margin: 10px 0 0;
+}
+.tri-disk-grid section + section {
+  border-left: 1px solid var(--line);
+}
+.tri-disk-grid strong {
+  display: block;
+  padding: 6px 10px;
+  background: var(--panel);
+}
+.tri-disk-code {
+  overflow: auto;
+  max-height: 30vh;
+  font: 13px/26px var(--mono);
+}
+.tri-disk-code .tri-line {
+  white-space: pre;
+  tab-size: 4;
+  padding-right: 8px;
+}
+.tri-disk-code .tri-line span {
+  width: auto;
+  min-width: 36px;
+  padding-left: 6px;
+}
+.tri-disk-code p {
+  padding: 0 10px;
+}
+.tri-disk-code:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+.tri-disk p[role="alert"] {
+  color: var(--danger);
+}
+@media (max-width: 1110px) {
+  .tri-disk-button + .tri-syntax {
+    margin-left: 0;
+  }
+}

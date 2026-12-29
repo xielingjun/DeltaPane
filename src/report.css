@@ -1,0 +1,74 @@
+.report-modal {
+  width: min(850px, 93vw);
+}
+.report-modal code {
+  display: block;
+  overflow-wrap: anywhere;
+  margin-top: 6px;
+  user-select: text;
+}
+.report-modal img {
+  max-width: 100%;
+  max-height: 136px;
+  display: block;
+}
+.report-modal label,
+.report-pager {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.report-pager {
+  margin-block: 6px;
+}
+.report-page {
+  overflow: auto;
+  max-height: 34vh;
+  margin-block: 7px;
+}
+.report-page table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  table-layout: fixed;
+}
+.report-page th,
+.report-page td {
+  vertical-align: top;
+  border: 1px solid var(--line);
+  padding: 5px 7px;
+  overflow-wrap: anywhere;
+  text-align: start;
+  white-space: pre-wrap;
+}
+.report-page th {
+  background: var(--panel);
+  position: sticky;
+  top: 0;
+}
+.report-page tr:nth-child(even) {
+  background: var(--panel);
+}
+.report-modal [role="alert"] {
+  color: var(--danger);
+}
+.report-open svg {
+  flex: none;
+}
+@media (max-width: 1020px) {
+  .report-open span {
+    display: none;
+  }
+}
+.report-dual :is(th, td):nth-child(odd) {
+  width: 9%;
+}
+.report-dual td:nth-child(2):not(:empty) {
+  background: var(--old);
+}
+.report-dual td:nth-child(4):not(:empty) {
+  background: var(--new);
+}
+.report-dual td {
+  font-family: var(--mono);
+}

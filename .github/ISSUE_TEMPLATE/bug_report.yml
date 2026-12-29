@@ -1,0 +1,49 @@
+name: Bug report · 错误反馈
+description: Report a reproducible problem in DeltaPane. 反馈可复现的问题。
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use a small, invented sample. Remove private code, paths, account names and tokens from any screenshots or logs. Keep security vulnerabilities out of public issues.
+
+        请用自编的小样例复现，遮盖截图或日志中的私有代码、路径、账号和密钥。请勿在公开问题中披露安全漏洞。
+  - type: input
+    id: version
+    attributes:
+      label: DeltaPane version or commit · 版本或提交
+      placeholder: v0.5.0-beta.1
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Operating system and CPU · 系统版本与处理器
+      placeholder: macOS 15.6, Apple Silicon
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce · 复现步骤
+      description: Include comparison mode, input types, settings, and whether you used a menu or shortcut. 请说明比较模式、输入类型、设置及菜单或快捷键操作。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result · 预期结果
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Actual result · 实际结果
+      description: For a merge or save issue, tell us which side changed and whether the change reached disk. 如涉及合并或保存，请说明哪一侧发生了变化，以及是否已写入磁盘。
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: Minimal example or error text · 最小样例或报错信息
+      description: For text comparisons, include the encoding and line endings if known. 文本比较问题请尽量说明编码和换行符。

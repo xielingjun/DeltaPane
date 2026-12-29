@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>NSServices</key><array>
+<dict>
+  <key>NSMenuItem</key><dict>
+    <key>default</key><string>Compare with DeltaPane</string>
+    <key>zh</key><string>使用 DeltaPane 比较</string>
+    <key>zh_CN</key><string>使用 DeltaPane 比较</string>
+    <key>zh-Hans</key><string>使用 DeltaPane 比较</string>
+    <key>zh-Hans-CN</key><string>使用 DeltaPane 比较</string>
+  </dict>
+  <key>NSMessage</key><string>compareFiles</string>
+  <key>NSPortName</key><string>DeltaPane</string>
+  <key>NSSendTypes</key><array><string>public.file-url</string><string>NSFilenamesPboardType</string></array>
+  <key>NSRequiredContext</key><dict/>
+</dict>
+<dict>
+  <key>NSMenuItem</key><dict>
+    <key>default</key><string>DeltaPane: Set as Left</string>
+    <key>zh</key><string>DeltaPane：设为左侧</string>
+    <key>zh_CN</key><string>DeltaPane：设为左侧</string>
+    <key>zh-Hans</key><string>DeltaPane：设为左侧</string>
+    <key>zh-Hans-CN</key><string>DeltaPane：设为左侧</string>
+  </dict>
+  <key>NSMessage</key><string>setLeft</string>
+  <key>NSPortName</key><string>DeltaPane</string>
+  <key>NSSendTypes</key><array><string>public.file-url</string><string>NSFilenamesPboardType</string></array>
+  <key>NSRequiredContext</key><dict/>
+</dict>
+<dict>
+  <key>NSMenuItem</key><dict>
+    <key>default</key><string>DeltaPane: Compare with Left</string>
+    <key>zh</key><string>DeltaPane：与左侧比较</string>
+    <key>zh_CN</key><string>DeltaPane：与左侧比较</string>
+    <key>zh-Hans</key><string>DeltaPane：与左侧比较</string>
+    <key>zh-Hans-CN</key><string>DeltaPane：与左侧比较</string>
+  </dict>
+  <key>NSMessage</key><string>compareWithLeft</string>
+  <key>NSPortName</key><string>DeltaPane</string>
+  <key>NSSendTypes</key><array><string>public.file-url</string><string>NSFilenamesPboardType</string></array>
+  <key>NSRequiredContext</key><dict/>
+</dict>
+</array>
+<key>CFBundleDocumentTypes</key><array>
+  <dict>
+    <key>CFBundleTypeName</key><string>DeltaPane session</string>
+    <key>CFBundleTypeRole</key><string>Viewer</string>
+    <key>LSHandlerRank</key><string>Alternate</string>
+    <key>CFBundleTypeExtensions</key><array><string>dpane</string><string>dforge</string></array>
+  </dict>
+  <dict>
+    <key>CFBundleTypeName</key><string>Comparison inputs</string>
+    <key>CFBundleTypeRole</key><string>Viewer</string>
+    <key>LSHandlerRank</key><string>Alternate</string>
+    <key>LSItemContentTypes</key><array><string>public.data</string><string>public.folder</string></array>
+  </dict>
+</array>
+</dict></plist>

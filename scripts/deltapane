@@ -1,0 +1,79 @@
+#!/bin/bash
+# macOS launcher. Keep paths as separate arguments, even on the system Bash 3.2.
+set -eu
+unset CDPATH
+
+usage() {
+  cat <<'HELP'
+Usage / 用法
+  deltapane [--] LEFT [RIGHT]
+  deltapane [--] BASE LEFT RIGHT
+
+Open one or two files or folders, or three files for a three-way merge.
+打开一到两个文件或目录。三方合并依次传入基准、左侧和右侧文件。
+Set DELTAPANE_APP to a local DeltaPane.app / 可用 DELTAPANE_APP 指定应用路径。
+HELP
+}
+
+if [[ $# == 1 && ( $1 == --help || $1 == -h ) ]]; then usage; exit 0; fi
+if [[ ${1-} == -- ]]; then shift; fi
+if (( $# < 1 || $# > 3 )); then usage >&2; exit 64; fi
+
+# A path may end in a newline. Store cd's result directly because command
+# substitution would remove trailing newlines from the directory name.
+origin=$PWD
+resolve_directory() {
+  cd -P -- "$1" || exit 66
+  resolved=$PWD
+  cd -P -- "$origin" || exit 66
+}
+paths=()
+directories=0
+for input in "$@"; do
+  if [[ -z $input ]]; then usage >&2; exit 64; fi
+  if [[ $input != /* ]]; then input="$origin/$input"; fi
+  while [[ $input == */ && $input != / ]]; do input=${input%/}; done
+  if [[ -L $input || ! -r $input || ( ! -f $input && ! -d $input ) ]]; then
+    printf 'Unreadable file, folder or link / 请检查路径、权限或符号链接  %s\n' "$input" >&2
+    exit 66
+  fi
+  if [[ -d $input ]]; then
+    directories=$((directories+1))
+    resolve_directory "$input"
+    path=$resolved
+  else
+    # Resolve only the parent. Never follow a symlink at the file itself.
+    parent=${input%/*}
+    resolve_directory "${parent:-/}"
+    path="${resolved%/}/${input##*/}"
+  fi
+  paths+=("$path")
+done
+if (( directories > 0 && (directories != $# || directories > 2) )); then
+  printf '%s\n' 'Choose files or up to two folders / 文件与目录请分开比较，目录最多两个。' >&2
+  exit 64
+fi
+if [[ $OSTYPE != darwin* ]]; then
+  printf '%s\n' 'This launcher requires macOS / 此启动脚本仅适用于 macOS。' >&2
+  exit 69
+fi
+case "$0" in
+  */*) base=${0%/*} ;;
+  *) base=. ;;
+esac
+resolve_directory "${base:-/}"
+here=$resolved
+if [[ -n ${DELTAPANE_APP:-} ]]; then
+  candidates=("$DELTAPANE_APP")
+else
+  candidates=("$here/DeltaPane.app" /Applications/DeltaPane.app "$here/../target/release/bundle/macos/DeltaPane.app")
+fi
+for candidate in "${candidates[@]}"; do
+  if [[ -d $candidate && -x $candidate/Contents/MacOS/deltapane ]]; then
+    resolve_directory "$candidate"
+    app=$resolved
+    exec open -n "$app" --args "${paths[@]}"
+  fi
+done
+printf '%s\n' 'DeltaPane.app not found. Set DELTAPANE_APP / 未找到应用，请设置 DELTAPANE_APP。' >&2
+exit 69

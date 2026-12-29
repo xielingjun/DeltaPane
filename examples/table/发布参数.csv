@@ -1,0 +1,11 @@
+模块,参数,当前值,单位,用途
+network,port,8443,TCP,本地监听
+network,timeoutMs,12000,ms,请求超时
+network,keepAlive,true,布尔值,保持连接
+queue,maxRetries,3,次,失败重试
+queue,batchSize,64,条,单批任务
+queue,retryDelayMs,1500,ms,重试间隔
+logging,level,info,等级,日志输出
+logging,retentionDays,7,天,本机保留
+features,audit,true,布尔值,记录操作
+features,metrics,true,布尔值,性能采样

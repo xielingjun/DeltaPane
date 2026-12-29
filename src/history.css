@@ -1,0 +1,326 @@
+.git-history {
+  width: min(850px, 92vw);
+}
+.git-history[open] {
+  display: flex;
+  flex-direction: column;
+}
+.git-history .dialog-body {
+  min-height: 0;
+  overflow: auto;
+}
+.git-history .dialog-title,
+.git-history .dialog-buttons {
+  flex: none;
+}
+.git-controls,
+.git-pair,
+.git-pair span,
+.git-list td div {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.git-controls code,
+.git-list td,
+.git-list td bdi {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.git-controls code {
+  text-align: left;
+  font: 13px var(--mono);
+  flex: 1;
+}
+.git-controls button {
+  flex: none;
+}
+.git-pair {
+  margin: 12px 0;
+  justify-content: space-between;
+}
+.git-pair span {
+  color: var(--muted);
+  font-size: 13px;
+  flex: 1;
+}
+.git-pair span:last-child {
+  justify-content: flex-end;
+}
+.git-pair b {
+  font: 600 13px var(--mono);
+  color: var(--text);
+}
+.git-list {
+  max-height: min(38vh, 360px);
+  overflow: auto;
+  border-block: 1px solid var(--line);
+  margin-bottom: 12px;
+}
+.git-list table {
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 0;
+  font-size: 13px;
+}
+.git-list th {
+  text-align: start;
+  color: var(--muted);
+  position: sticky;
+  top: 0;
+  background: var(--bar);
+  font-weight: 550;
+}
+.git-list :is(td, th) {
+  height: 36px;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--line);
+}
+.git-list tr:last-child td {
+  border-bottom: 0;
+}
+.git-list th:nth-child(2) {
+  width: 19%;
+}
+.git-list th:nth-child(3) {
+  width: 118px;
+}
+.git-list :is(td, th):nth-last-child(-n + 2) {
+  text-align: center;
+  width: 62px;
+  padding: 0;
+}
+.git-list td code {
+  font: 13px var(--mono);
+  color: var(--blue);
+  flex: none;
+}
+.git-list .git-chosen {
+  background: var(--subtle);
+}
+.git-list tbody tr:hover {
+  background: var(--hover);
+}
+.git-list label {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  height: 36px;
+}
+.git-list input {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+.git-history p {
+  font-size: 13px;
+  margin-top: 10px;
+}
+.git-history p[role="alert"] {
+  color: var(--danger);
+}
+
+.git-history .dialog-title {
+  gap: 20px;
+}
+.git-switch {
+  display: flex;
+  margin-right: auto;
+  gap: 2px;
+  padding: 3px;
+  background: var(--bar);
+  border-radius: 8px;
+}
+.git-switch button {
+  height: 28px;
+  font-size: 13px;
+  color: var(--muted);
+  padding: 0 13px;
+}
+.git-switch button[aria-pressed="true"] {
+  background: var(--bg);
+  color: var(--blue);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.git-rename {
+  color: var(--ink);
+  font-size: 12px;
+  flex: none;
+}
+.git-select-pair,
+.git-filter,
+.git-base,
+.git-select-pair label,
+.git-filter label,
+.git-row,
+.git-names {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.git-select-pair,
+.git-filter,
+.git-base {
+  margin-top: 12px;
+}
+.git-select-pair label,
+.git-filter label {
+  flex: 1;
+}
+.git-select-pair button {
+  order: 1;
+}
+.git-select-pair label:nth-child(2) {
+  order: 2;
+}
+.git-project label,
+.git-filter span {
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.git-project :is(input, select) {
+  min-width: 0;
+  height: 32px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 0 9px;
+  font-size: 13px;
+  text-overflow: ellipsis;
+}
+.git-project label :is(input, select) {
+  flex: 1;
+}
+.git-project :is(input, select):focus-visible,
+.git-tree:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+.git-select-pair select,
+.git-filter input {
+  font-family: var(--mono);
+}
+.git-filter label {
+  position: relative;
+}
+.git-filter label svg {
+  position: absolute;
+  left: 10px;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+.git-filter input {
+  padding-inline-start: 33px;
+}
+.git-filter input::placeholder {
+  color: var(--muted);
+}
+.git-filter span {
+  min-width: 66px;
+  text-align: right;
+}
+.git-tree {
+  margin: 10px 0 0;
+  height: clamp(104px, calc(86vh - 344px), 308px);
+  overflow: auto;
+  border-block: 1px solid var(--line);
+}
+.git-row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  cursor: pointer;
+  padding: 0 9px;
+  font-size: 13px;
+}
+.git-row:hover {
+  background: var(--hover);
+}
+.git-row[aria-selected="true"] {
+  background: var(--subtle);
+  color: var(--blue);
+  font-weight: 600;
+}
+.git-row [data-change] {
+  width: 114px;
+  flex: none;
+}
+.git-row [data-change="A"] {
+  color: #107348;
+}
+.git-row [data-change="D"] {
+  color: var(--danger);
+}
+.git-row [data-change="R"] {
+  color: var(--ink);
+}
+.git-names {
+  flex: 1;
+  font: 13px var(--mono);
+}
+.git-names bdi {
+  white-space: pre;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.git-row code {
+  font: 12px var(--mono);
+  color: var(--muted);
+  flex: none;
+}
+.git-base {
+  gap: 8px;
+}
+.git-project svg {
+  flex: none;
+}
+@media (max-height: 630px) {
+  .git-history .dialog-title {
+    padding-top: 10px;
+  }
+  .git-history .dialog-body {
+    padding-block: 10px;
+  }
+  .git-history .dialog-buttons {
+    padding-block: 9px;
+  }
+  .git-select-pair,
+  .git-filter,
+  .git-base,
+  .git-tree,
+  .git-history .git-project p {
+    margin-top: 8px;
+  }
+  .git-tree {
+    height: 138px;
+  }
+}
+
+html[data-theme="dark"] .git-row [data-change="A"] {
+  color: #7dd9ae;
+}
+.git-selected {
+  display: block;
+  margin-right: auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: left;
+  font: 13px var(--mono);
+  color: var(--muted);
+}
+.git-project :is(.git-select-pair, .git-base, .git-names) svg {
+  width: 17px;
+  height: 17px;
+}
+.git-row code {
+  cursor: help;
+}

@@ -1,0 +1,110 @@
+.json-view .json-actions {
+  height: 43px;
+  padding: 0 16px;
+  gap: 3px;
+}
+.json-actions b {
+  padding: 0 5px;
+  min-width: 54px;
+  text-align: center;
+}
+.json-actions i {
+  height: 20px;
+  width: 1px;
+  margin: 0 5px;
+  background: var(--line);
+}
+.json-actions .icon {
+  width: 28px;
+}
+.json-context {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0 12px;
+  white-space: nowrap;
+}
+@media (max-width: 1010px) {
+  .json-context {
+    display: none;
+  }
+}
+.json-actions form {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.json-actions input {
+  width: clamp(96px, 12vw, 168px);
+  padding: 3px 8px;
+  height: 27px;
+  border: 1px solid var(--line);
+  color: var(--text);
+  background: var(--bg);
+  border-radius: 5px;
+  caret-color: var(--blue);
+}
+.json-actions input::placeholder {
+  color: var(--muted);
+}
+.json-actions button:not(:disabled):not(.primary) {
+  color: var(--ink);
+}
+.json-list:focus-visible,
+.json-preview pre:focus-visible,
+.json-result :focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+.json-list .json-row {
+  cursor: pointer;
+  color: var(--text);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
+}
+.json-row svg {
+  display: inline-block;
+  color: var(--ink);
+  margin: 0 9px 0 0;
+  vertical-align: -3px;
+  stroke-width: 1.8;
+}
+.json-list .json-row:hover,
+.json-row[aria-selected="true"] {
+  background: var(--hover);
+}
+.json-row[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--blue);
+  pointer-events: none;
+}
+.json-result {
+  margin: 12px 0;
+  max-width: min(780px, 80vw);
+}
+.json-result summary {
+  color: var(--blue);
+  cursor: pointer;
+}
+.json-result pre {
+  background: var(--panel);
+  max-height: 34vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 12px;
+  font: 13px/1.65 var(--mono);
+}
+@media (max-height: 620px) {
+  .json-view .json-preview {
+    padding: 8px 14px;
+  }
+  .json-view .json-preview pre {
+    min-height: 36px;
+    max-height: 16vh;
+    padding: 6px 9px;
+  }
+  .json-view .json-actions {
+    height: 37px;
+  }
+}

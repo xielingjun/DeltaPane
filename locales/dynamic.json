@@ -1,0 +1,417 @@
+[
+  {
+    "id": "da4e6eed04bb33",
+    "file": "src/App.tsx",
+    "line": 1262,
+    "kind": "conditional",
+    "zh-CN": [
+      "第 {…} 行起"
+    ],
+    "en": [
+      "From line {…}"
+    ]
+  },
+  {
+    "id": "e0236233fa1ba2",
+    "file": "src/App.tsx",
+    "line": 1478,
+    "kind": "conditional",
+    "zh-CN": [
+      "第 {…} 行，第 {…} 列"
+    ],
+    "en": [
+      "Ln {…}, Col {…}"
+    ]
+  },
+  {
+    "id": "84df26fa3939fe",
+    "file": "src/App.tsx",
+    "line": 2026,
+    "kind": "conditional",
+    "zh-CN": [
+      "修改 {…} 处"
+    ],
+    "en": [
+      "{…} modified"
+    ]
+  },
+  {
+    "id": "999c79ed3f9539",
+    "file": "src/App.tsx",
+    "line": 2034,
+    "kind": "conditional",
+    "zh-CN": [
+      "新增 {…} 处"
+    ],
+    "en": [
+      "{…} added"
+    ]
+  },
+  {
+    "id": "4c33303f969a9c",
+    "file": "src/App.tsx",
+    "line": 2042,
+    "kind": "conditional",
+    "zh-CN": [
+      "删除 {…} 处"
+    ],
+    "en": [
+      "{…} deleted"
+    ]
+  },
+  {
+    "id": "676933793eec45",
+    "file": "src/CodeTools.tsx",
+    "line": 480,
+    "kind": "conditional",
+    "zh-CN": [
+      "移动 {…} 块"
+    ],
+    "en": [
+      "{…} moved"
+    ]
+  },
+  {
+    "id": "e37b6c28bba94c",
+    "file": "src/Directory.tsx",
+    "line": 869,
+    "kind": "t",
+    "zh-CN": [
+      " 错误"
+    ],
+    "en": [
+      " error",
+      " errors"
+    ]
+  },
+  {
+    "id": "743f75237c55c8",
+    "file": "src/Directory.tsx",
+    "line": 874,
+    "kind": "t",
+    "zh-CN": [
+      "错误"
+    ],
+    "en": [
+      "error",
+      "errors"
+    ]
+  },
+  {
+    "id": "de5b8c16183347",
+    "file": "src/Directory.tsx",
+    "line": 905,
+    "kind": "t",
+    "zh-CN": [
+      "仅同步目录树中勾选的 {…} 项，包含筛选外的选择。"
+    ],
+    "en": [
+      "Only the {…} tree selections will sync, including hidden items."
+    ]
+  },
+  {
+    "id": "8f016c8e960934",
+    "file": "src/Directory.tsx",
+    "line": 955,
+    "kind": "t",
+    "zh-CN": [
+      "已选 {…} 项"
+    ],
+    "en": [
+      "Selected: {…}"
+    ]
+  },
+  {
+    "id": "6442c7dc3342a7",
+    "file": "src/Directory.tsx",
+    "line": 957,
+    "kind": "t",
+    "zh-CN": [
+      "，含隐藏 {…} 项"
+    ],
+    "en": [
+      " · Hidden: {…}"
+    ]
+  },
+  {
+    "id": "ef3e1cac518f17",
+    "file": "src/Directory.tsx",
+    "line": 1247,
+    "kind": "t",
+    "zh-CN": [
+      " 条"
+    ],
+    "en": [
+      " entry",
+      " entries"
+    ]
+  },
+  {
+    "id": "1270f34732930d",
+    "file": "src/Directory.tsx",
+    "line": 1252,
+    "kind": "t",
+    "zh-CN": [
+      "复用 {…} 个哈希"
+    ],
+    "en": [
+      "1 hash reused",
+      "{…} hashes reused"
+    ]
+  },
+  {
+    "id": "df116c67670faa",
+    "file": "src/Editors.tsx",
+    "line": 201,
+    "kind": "conditional",
+    "zh-CN": [
+      "展开 {…} 行相同代码"
+    ],
+    "en": [
+      "Show {…} unchanged lines"
+    ]
+  },
+  {
+    "id": "1d9a17d9daaa3b",
+    "file": "src/Editors.tsx",
+    "line": 336,
+    "kind": "conditional",
+    "zh-CN": [
+      "原位置 · 左侧 ",
+      "新位置 · 右侧 "
+    ],
+    "en": [
+      "Moved from left ",
+      "Moved to right "
+    ]
+  },
+  {
+    "id": "ef54ac4a784ce9",
+    "file": "src/Editors.tsx",
+    "line": 379,
+    "kind": "conditional",
+    "zh-CN": [
+      "右侧文本",
+      "左侧文本"
+    ],
+    "en": [
+      "Right text",
+      "Left text"
+    ]
+  },
+  {
+    "id": "901ca43a2fff91",
+    "file": "src/Editors.tsx",
+    "line": 548,
+    "kind": "conditional",
+    "zh-CN": [
+      "右侧滚动区域",
+      "左侧滚动区域"
+    ],
+    "en": [
+      "Right scroll area",
+      "Left scroll area"
+    ]
+  },
+  {
+    "id": "b96cc044455684",
+    "file": "src/Editors.tsx",
+    "line": 918,
+    "kind": "conditional",
+    "zh-CN": [
+      "预览合并到右侧",
+      "预览合并到左侧"
+    ],
+    "en": [
+      "Preview merge to right",
+      "Preview merge to left"
+    ]
+  },
+  {
+    "id": "69ac7fd2e51b43",
+    "file": "src/FindPanel.tsx",
+    "line": 175,
+    "kind": "conditional",
+    "zh-CN": [
+      " 处"
+    ],
+    "en": [
+      " edit",
+      " edits"
+    ]
+  },
+  {
+    "id": "31ea9d6b1b8b26",
+    "file": "src/FolderActions.tsx",
+    "line": 429,
+    "kind": "t",
+    "zh-CN": [
+      "已同步 {…} 个文件，备份位于 "
+    ],
+    "en": [
+      "Synced {…}. Backup in "
+    ]
+  },
+  {
+    "id": "dcb9b30f5e2159",
+    "file": "src/FolderActions.tsx",
+    "line": 433,
+    "kind": "t",
+    "zh-CN": [
+      "已恢复 {…} 个文件。"
+    ],
+    "en": [
+      "Restored {…}."
+    ]
+  },
+  {
+    "id": "ccd379e4af798d",
+    "file": "src/FolderActions.tsx",
+    "line": 778,
+    "kind": "t",
+    "zh-CN": [
+      "确认写入以上 {…} 个文件？"
+    ],
+    "en": [
+      "Write {…}?"
+    ]
+  },
+  {
+    "id": "561b661f36e8bb",
+    "file": "src/FolderActions.tsx",
+    "line": 782,
+    "kind": "t",
+    "zh-CN": [
+      "共 {…} 个文件，尚未写入。"
+    ],
+    "en": [
+      "{…}. Nothing written yet."
+    ]
+  },
+  {
+    "id": "00b1b29c2a8b33",
+    "file": "src/FolderReview.tsx",
+    "line": 140,
+    "kind": "t",
+    "zh-CN": [
+      " 项"
+    ],
+    "en": [
+      " entry",
+      " entries"
+    ],
+    "alsoAt": [
+      232
+    ]
+  },
+  {
+    "id": "a73e7316a835f6",
+    "file": "src/FormatsView.tsx",
+    "line": 453,
+    "kind": "t",
+    "zh-CN": [
+      "{…} 处差异"
+    ],
+    "en": [
+      "{…} change",
+      "{…} changes"
+    ]
+  },
+  {
+    "id": "7ad32a28763df4",
+    "file": "src/JsonView.tsx",
+    "line": 395,
+    "kind": "conditional",
+    "zh-CN": [
+      "{…} 项移动 · {…} 处字段差异"
+    ],
+    "en": [
+      "Moves {…} · Field changes {…}"
+    ]
+  },
+  {
+    "id": "83ac16797f4d3d",
+    "file": "src/SessionView.tsx",
+    "line": 708,
+    "kind": "t",
+    "zh-CN": [
+      "上一页",
+      "下一页"
+    ],
+    "en": [
+      "Previous page",
+      "Next page"
+    ]
+  },
+  {
+    "id": "96d649c685e0d5",
+    "file": "src/ThreeView.tsx",
+    "line": 622,
+    "kind": "conditional",
+    "zh-CN": [
+      "{…} 处冲突待解决"
+    ],
+    "en": [
+      "{…} unresolved"
+    ]
+  },
+  {
+    "id": "72d6e0b2584fdc",
+    "file": "src/ThreeView.tsx",
+    "line": 625,
+    "kind": "conditional",
+    "zh-CN": [
+      "已解决 {…} / {…}"
+    ],
+    "en": [
+      "{…} / {…} resolved"
+    ]
+  },
+  {
+    "id": "f158432c75df9d",
+    "file": "src/ThreeView.tsx",
+    "line": 630,
+    "kind": "conditional",
+    "zh-CN": [
+      "{…} 处可自动合并"
+    ],
+    "en": [
+      "{…} automatic"
+    ]
+  },
+  {
+    "file": "src/Workbench.tsx",
+    "line": 136,
+    "kind": "bilingual-aria",
+    "zh-CN": [
+      "关闭"
+    ],
+    "en": [
+      "Close"
+    ]
+  },
+  {
+    "id": "431262b5930ff6",
+    "file": "src/Workbench.tsx",
+    "line": 273,
+    "kind": "t",
+    "zh-CN": [
+      "已跳过 {…} 个路径失效的标签。"
+    ],
+    "en": [
+      "Skipped {…} tabs with missing paths."
+    ]
+  },
+  {
+    "id": "84957b265f6f1f",
+    "file": "src/Workbench.tsx",
+    "line": 568,
+    "kind": "t",
+    "zh-CN": [
+      "已记录 {…} 个标签的路径和设置。"
+    ],
+    "en": [
+      "Saved paths and settings for {…} tabs."
+    ]
+  }
+]

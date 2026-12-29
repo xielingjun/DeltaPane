@@ -1,0 +1,27 @@
+name: Feature request · 功能建议
+description: Describe a workflow you want to improve. 说明需要改进的操作流程。
+title: "[Feature] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share only fictional examples or anonymized screenshots.
+        请使用自编样例或已脱敏的截图。
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do? · 你想完成什么任务？
+      description: Which comparison mode do you use, and where do you get stuck? 请说明使用的比较模式和遇到的困难。
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired behavior · 希望实现的效果
+      description: A small input example and the expected output help us evaluate the request. 可附一组简单的输入和预期输出。
+    validations:
+      required: true
+  - type: textarea
+    id: workaround
+    attributes:
+      label: Current workaround or constraints · 目前的替代方案或限制

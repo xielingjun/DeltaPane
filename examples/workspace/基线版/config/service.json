@@ -1,0 +1,25 @@
+{
+  "service": "dispatch",
+  "label": "任务调度服务",
+  "version": "1.4.0",
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8080,
+    "timeoutMs": 5000,
+    "keepAlive": true
+  },
+  "queue": {
+    "maxRetries": 3,
+    "batchSize": 32,
+    "retryDelayMs": 1500
+  },
+  "logging": {
+    "level": "info",
+    "format": "json",
+    "retentionDays": 7
+  },
+  "features": {
+    "audit": true,
+    "metrics": false
+  }
+}

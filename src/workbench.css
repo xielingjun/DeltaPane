@@ -1,0 +1,452 @@
+.tab-bar,
+.tab-tools,
+.tab-wrap,
+.tab-item,
+.work-buttons {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.tab-bar {
+  flex: none;
+  height: 36px;
+  padding-inline: 10px 12px;
+  gap: 4px;
+  font-size: 13px;
+  background: var(--bar);
+  border-bottom: 1px solid var(--line);
+}
+.tab-bar button {
+  height: 29px;
+  padding-inline: 8px;
+  color: var(--muted);
+  gap: 6px;
+  font-size: 13px;
+}
+.tab-bar button:focus-visible {
+  outline-offset: -2px;
+}
+.tab-bar svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.tab-bar button.icon {
+  width: 30px;
+  padding: 0;
+}
+.tab-wrap {
+  align-items: stretch;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  height: 36px;
+}
+.tab-item {
+  flex: 0 0 auto;
+  max-width: clamp(186px, 23vw, 310px);
+  border-inline-end: 1px solid var(--line);
+  border-inline-start: 1px solid transparent;
+}
+.tab-item.chosen {
+  background: var(--bg);
+  box-shadow: inset 0 2px var(--solid);
+  border-inline-start-color: var(--line);
+}
+.tab-item.chosen button[role="tab"] {
+  font-weight: 600;
+  color: var(--text);
+}
+.tab-item.chosen button[role="tab"] > svg {
+  color: var(--blue);
+}
+.tab-item button[role="tab"] {
+  min-width: 0;
+  justify-content: flex-start;
+  flex: 1;
+}
+.tab-item bdi,
+.recent-items span > * {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.tab-item .tab-close {
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  color: var(--muted);
+  flex: none;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+}
+.tab-close:hover {
+  background: var(--line);
+  color: var(--text);
+}
+.tab-close svg {
+  width: 14px;
+  height: 14px;
+}
+.dot-unsaved {
+  color: var(--blue);
+  font-size: 12px;
+}
+.tab-tools {
+  flex: none;
+  gap: 3px;
+  margin-inline-start: auto;
+}
+.tab-tools [data-testid="detach"] {
+  margin-inline-end: 6px;
+}
+.tab-tools button {
+  color: var(--ink);
+  font-weight: 500;
+}
+.tab-bar > [data-testid="tab-more"] {
+  flex: none;
+}
+.work-modal {
+  width: min(640px, 94vw);
+}
+.work-modal .dialog-body {
+  padding-block: 12px;
+}
+.work-body p {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 4px 0 12px;
+}
+.work-buttons {
+  gap: 10px;
+  padding-block: 8px;
+}
+.work-buttons label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.work-buttons input {
+  margin: 0;
+}
+.tab-modes {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 14px;
+  max-height: 65vh;
+  overflow: auto;
+}
+.tab-modes button,
+.recent-items button {
+  width: 100%;
+  justify-content: start;
+  gap: 12px;
+  height: auto;
+  padding-block: 10px;
+}
+.tab-modes small,
+.recent-items small {
+  margin-inline-start: auto;
+  color: var(--muted);
+  font-size: 12px;
+}
+.tab-modes svg,
+.recent-items svg {
+  color: var(--blue);
+  flex: none;
+}
+.recent-items {
+  border-top: 1px solid var(--line);
+  max-height: 38vh;
+  overflow: auto;
+}
+.recent-items span {
+  min-width: 0;
+  text-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.recent-items span small {
+  margin: 0;
+}
+.recent-items p {
+  margin: 14px 0;
+}
+.shell-notice {
+  position: fixed;
+  bottom: 45px;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  background: var(--text);
+  color: var(--bg);
+  border-radius: 5px;
+  z-index: 45;
+}
+@media (max-width: 1050px) {
+  .tab-bar {
+    padding-inline: 6px;
+  }
+  .tab-tools {
+    gap: 0;
+  }
+  .tab-bar button {
+    padding-inline: 6px;
+  }
+  .tab-item {
+    max-width: 220px;
+  }
+}
+.tab-memory {
+  border-block: 1px solid var(--line);
+  padding-block: 10px;
+  flex-wrap: wrap;
+}
+.tab-memory small {
+  display: block;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.tab-item button[role="tab"] {
+  touch-action: none;
+}
+.tab-bar .shell-notice {
+  position: fixed;
+  top: 88px;
+  bottom: auto;
+  pointer-events: none;
+}
+
+.tab-wrap {
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.tab-wrap::-webkit-scrollbar {
+  display: none;
+}
+.tab-item {
+  position: relative;
+  align-items: stretch;
+  transition: background-color 120ms ease;
+}
+.tab-item [role="tab"] {
+  height: 100%;
+  border-radius: 0;
+  padding-inline: 12px 7px;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.tab-item [role="tab"] > bdi {
+  flex: 1;
+  text-align: start;
+}
+.tab-item .tab-close {
+  cursor: pointer;
+  width: 21px;
+  height: 21px;
+}
+.tab-item:not(.chosen):not(:hover):not(:focus-within) .tab-close {
+  opacity: 0.62;
+}
+.tab-item button[role="tab"]:hover {
+  background: color-mix(in srgb, var(--hover) 60%, transparent);
+}
+.tab-item.dragging [role="tab"] {
+  cursor: grabbing;
+  color: var(--text);
+  background: var(--hover);
+}
+.tab-item:is(.drop-before, .drop-after)::before {
+  position: absolute;
+  inset-block: 3px;
+  content: "";
+  z-index: 2;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--blue);
+  box-shadow: 0 0 0 2px var(--subtle);
+  pointer-events: none;
+}
+.drop-before::before {
+  inset-inline-start: 0;
+}
+.drop-after::before {
+  inset-inline-end: 0;
+}
+.tab-tools [data-testid="git-history"] {
+  position: relative;
+}
+.tab-tools [data-testid="git-history"]::before {
+  position: absolute;
+  inset-inline-start: -5px;
+  height: 16px;
+  width: 1px;
+  background: var(--line);
+  content: "";
+}
+.tab-tools [data-testid="reopen-tab"]:enabled {
+  color: var(--blue);
+}
+.tab-bar > [data-testid="tab-new"]:hover {
+  background: var(--hover);
+  color: var(--blue);
+}
+.finder-pending {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--subtle);
+  color: var(--blue);
+  padding: 3px 15px;
+  border-block-end: 1px solid var(--line);
+  font-size: 13px;
+}
+.finder-pending bdi {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text);
+}
+.finder-pending svg {
+  width: 16px;
+  height: 16px;
+}
+.finder-pending button {
+  height: 27px;
+  font-weight: 550;
+}
+.auto-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-block: 2px 8px;
+}
+.auto-row label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.auto-row small {
+  color: var(--muted);
+}
+.auto-row [role="switch"] {
+  appearance: none;
+  position: relative;
+  flex: none;
+  margin: 0;
+  width: 33px;
+  height: 20px;
+  background: var(--muted);
+  border-radius: 14px;
+  cursor: pointer;
+}
+.auto-row [role="switch"]::before {
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-start: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  content: "";
+  background: white;
+  box-shadow: 0 1px 2px #14263d33;
+  transition: transform 130ms ease-out;
+}
+.auto-row [role="switch"]:checked {
+  background: var(--solid);
+}
+.auto-row [role="switch"]:checked::before {
+  transform: translateX(13px);
+}
+.work-body .tab-memory {
+  margin-block: 14px 5px;
+}
+.work-body .history-switch {
+  border-top: 1px solid var(--line);
+  margin-top: 7px;
+  gap: 6px;
+  font-size: 13px;
+}
+.history-switch [aria-pressed="true"] {
+  background: var(--subtle);
+  color: var(--blue);
+  font-weight: 600;
+}
+.history-switch label {
+  color: var(--muted);
+}
+.work-body .recent-items {
+  padding-top: 5px;
+  max-height: min(290px, 32vh);
+}
+.work-body .recent-items p {
+  text-align: center;
+  margin-block: 24px;
+}
+.work-body .recent-items strong {
+  font-weight: 550;
+}
+.work-body .recent-items button {
+  padding-block: 8px;
+}
+.recent-items button + button {
+  border-top: 1px solid color-mix(in srgb, var(--line) 48%, transparent);
+}
+.work-body > [role="status"] {
+  color: var(--positive);
+}
+@media (max-width: 960px) {
+  .tab-tools button[data-testid="git-history"] span {
+    display: none;
+  }
+  .tab-bar > [data-testid="tab-more"] span {
+    display: none;
+  }
+}
+@media (max-height: 640px) {
+  .work-modal:has(.work-body) {
+    max-height: 96vh;
+  }
+  .work-body .tab-memory {
+    margin-block: 8px 0;
+    padding-block: 6px;
+  }
+  .work-body .history-switch {
+    margin-top: 1px;
+  }
+  .work-body .recent-items {
+    max-height: 23vh;
+  }
+  .work-body .work-buttons {
+    padding-block: 6px;
+  }
+}
+.tab-strip {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.tab-strip > button.icon {
+  flex: none;
+  width: 22px;
+}
+.finder-pending bdi {
+  flex: 0 1 auto;
+  max-width: 40%;
+  font-weight: 550;
+}
+.finder-pending span {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  color: var(--muted);
+  direction: rtl;
+  text-align: left;
+  text-overflow: ellipsis;
+}

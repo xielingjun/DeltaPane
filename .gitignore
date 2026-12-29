@@ -1,0 +1,46 @@
+# Build, test and local tooling
+/target/
+/node_modules/
+/dist/
+src-tauri/gen/
+.DS_Store
+*.log
+/coverage/
+/test-results/
+/output/
+/.impeccable/
+/.idea/
+/.vscode/
+*.local
+*.swp
+
+# Environment and signing material
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.cer
+*.mobileprovision
+*.provisionprofile
+*.keychain*
+*.jks
+*.keystore
+*.credentials.json
+/credentials.json
+.npmrc
+.cargo/credentials*
+/src-tauri/tauri.*.local.conf.json
+
+# User-created comparisons, exports and installers
+*.dpane
+*.dforge
+*.dmg
+*.pkg
+*.deb
+*.msi
+/DeltaPane-*.zip
+/SHA256SUMS.txt

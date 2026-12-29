@@ -1,0 +1,477 @@
+.df-editors {
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+  display: grid;
+  /* Keep the rail and right-hand text fixed while a new diff is pending. */
+  grid-template-columns:
+    calc((100% - var(--rail) - var(--map-space, 0px)) / 2)
+    var(--rail) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  background: var(--bg);
+  color: var(--text);
+}
+.df-pane {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.df-pane .cm-editor {
+  height: 100%;
+  font-size: var(--df-size);
+  background: var(--bg);
+}
+.df-pane .cm-editor.cm-focused {
+  outline: none;
+}
+.df-pane .cm-editor .cm-scroller {
+  font: var(--df-size) / var(--df-row) var(--df-font);
+  font-variant-ligatures: none;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted) transparent;
+  overflow-anchor: none;
+}
+.df-pane .cm-content {
+  padding: 5px 0;
+  min-height: 100%;
+  caret-color: var(--blue);
+  font-kerning: none;
+}
+.df-pane .cm-line {
+  min-height: var(--df-row);
+  padding: 0 16px;
+}
+.df-pane .cm-line::selection,
+.df-pane .cm-line *::selection {
+  background-color: color-mix(in srgb, var(--blue) 29%, transparent);
+}
+.df-pane .cm-editor .cm-gutters {
+  color: var(--muted);
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+  font: max(12px, calc(var(--df-size) - 2px)) / var(--df-row) var(--df-font);
+  font-variant-numeric: tabular-nums;
+}
+.df-pane .cm-activeLineGutter {
+  background: transparent;
+}
+.df-pane .cm-focused .cm-activeLineGutter {
+  background: var(--hover);
+  color: var(--blue);
+  font-weight: 600;
+}
+.df-pane .cm-lineNumbers .cm-gutterElement {
+  min-width: 54px;
+  padding: 0 12px;
+}
+.df-pane .cm-placeholder {
+  color: var(--muted);
+  font:
+    14px/var(--df-row) -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+.df-left {
+  --df-field: var(--old);
+  --df-token: var(--old-token);
+}
+.df-right {
+  --df-field: var(--new);
+  --df-token: var(--new-token);
+}
+.df-line {
+  background-color: var(--df-field);
+}
+.df-token,
+.df-line[data-ending]::after {
+  background: var(--df-token);
+  color: var(--text);
+}
+.df-line[data-ending]::after {
+  content: attr(data-ending);
+  white-space: nowrap;
+  margin-inline-start: 0.8em;
+  padding: 1px 4px;
+  font: 600 11px/1 var(--mono);
+  border-radius: 5px;
+  vertical-align: 1px;
+}
+.df-empty-line {
+  background: var(--panel);
+}
+.df-gap {
+  background: var(--panel);
+  cursor: pointer;
+  width: 100%;
+}
+.df-chosen {
+  --df-start: 0px;
+  --df-end: 0px;
+  box-shadow:
+    inset 2px 0 var(--blue),
+    inset -2px 0 var(--blue),
+    inset 0 var(--df-start) var(--blue),
+    inset 0 var(--df-end) var(--blue);
+}
+.df-chosen.df-top {
+  --df-start: 2px;
+}
+.df-chosen.df-bottom {
+  --df-end: -2px;
+}
+.df-rail {
+  background: var(--panel);
+  box-shadow:
+    inset 1px 0 var(--line),
+    inset -1px 0 var(--line);
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+}
+.df-pin {
+  position: absolute;
+  width: 100%;
+  height: var(--df-row);
+  display: flex;
+  color: var(--blue);
+}
+.df-rail .df-pin button {
+  display: grid;
+  place-items: center;
+  width: 50%;
+  height: 100%;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  min-width: 0;
+}
+.df-pin button + button {
+  box-shadow: inset 1px 0 color-mix(in srgb, currentColor 24%, transparent);
+}
+.df-pin button svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2;
+}
+.df-rail .df-pin button:is(:hover, :focus-visible) {
+  background: var(--hover);
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+.df-pin.df-current {
+  background: var(--blue);
+  color: #fff;
+}
+.df-rail .df-current button:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--blue) 82%, black);
+  outline-color: currentColor;
+}
+html[data-theme="dark"] .df-pin.df-current {
+  color: #102038;
+}
+.df-editors .tok-keyword,
+.df-editors .tok-bool,
+.df-editors .tok-null {
+  color: #8d3b86;
+}
+.df-editors .tok-string,
+.df-editors .tok-string2 {
+  color: #206a52;
+}
+.df-editors .tok-number,
+.df-editors .tok-propertyName,
+.df-editors .tok-typeName {
+  color: #1155a0;
+}
+.df-editors .tok-comment {
+  color: var(--muted);
+  font-style: italic;
+}
+html[data-theme="dark"] .df-editors :is(.tok-keyword, .tok-bool, .tok-null) {
+  color: #e6acf2;
+}
+html[data-theme="dark"] .df-editors :is(.tok-string, .tok-string2) {
+  color: #89ddba;
+}
+html[data-theme="dark"]
+  .df-editors
+  :is(.tok-number, .tok-propertyName, .tok-typeName) {
+  color: #c4dfff;
+}
+.df-editors .df-token *,
+.df-editors .df-token.df-token {
+  color: var(--text);
+}
+
+.df-workbench {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+}
+.df-has-map .df-right {
+  margin-right: var(--map-space);
+}
+.df-map {
+  --map-green: var(--positive);
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: var(--map-space);
+  background: var(--panel);
+  border-left: 1px solid var(--line);
+  overflow: hidden;
+}
+html[data-theme="dark"] .df-map {
+  --map-green: #8dddb3;
+}
+.df-map canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  touch-action: none;
+}
+.df-map canvas:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+.df-map span {
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+.df-map-selected {
+  min-height: 4px;
+  border: 2px solid var(--blue);
+}
+.df-map-viewport {
+  min-height: 5px;
+  background: color-mix(in srgb, var(--blue) 11%, transparent);
+  border-block: 1px solid color-mix(in srgb, var(--blue) 50%, transparent);
+}
+.df-found {
+  background: color-mix(in srgb, var(--blue) 12%, transparent);
+  box-shadow: inset 0 -2px var(--blue);
+}
+.df-found.current,
+.df-found.current *,
+.df-editors .df-token .df-found.current,
+.df-editors .df-token .df-found.current * {
+  background: var(--solid);
+  color: white;
+  box-shadow: none;
+}
+.df-insert-point {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 1em;
+  vertical-align: middle;
+}
+.df-insert-point:after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-inline-start: 2px solid var(--blue);
+}
+.df-insert-point.current:after {
+  border-width: 4px;
+  inset: -3px auto -3px 0;
+}
+.find-panel {
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  padding: 6px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.find-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.find-row :is(input, select) {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--bg);
+  height: 31px;
+  padding: 0 9px;
+}
+.find-row input {
+  flex: 1;
+  min-width: 100px;
+  font: 13px/1.5 var(--mono);
+  caret-color: var(--blue);
+}
+.find-row input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.find-row select {
+  min-width: 81px;
+}
+.find-row button {
+  height: 31px;
+}
+.find-row button[aria-pressed="true"] {
+  color: var(--blue);
+  background: var(--hover);
+  outline: 1px solid var(--blue);
+  outline-offset: -1px;
+}
+.find-row button[aria-pressed="true"]:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+.find-row span[role="status"] {
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 94px;
+  text-align: center;
+}
+.find-panel [role="alert"] {
+  color: var(--danger);
+  margin-inline-start: 35px;
+  font-size: 13px;
+}
+.find-sub > span {
+  color: var(--muted);
+  width: 118px;
+  text-align: right;
+  padding-right: 9px;
+}
+.find-review {
+  width: min(760px, 92vw);
+}
+.find-file {
+  display: block;
+  direction: ltr;
+  font: 13px/1.5 var(--mono);
+  margin-bottom: 6px;
+}
+.find-samples:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+.find-samples {
+  overflow: auto;
+  max-height: 40vh;
+  margin-top: 12px;
+}
+.find-samples > div {
+  display: grid;
+  grid-template-columns: minmax(74px, auto) minmax(0, 1fr) minmax(0, 1fr);
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+.find-samples > div:first-child {
+  background: var(--panel);
+  color: var(--muted);
+  position: sticky;
+  top: 0;
+}
+.find-samples :is(pre, b, span) {
+  padding: 6px 10px;
+}
+.find-samples span {
+  color: var(--muted);
+  white-space: nowrap;
+}
+.find-samples pre {
+  font: 13px/1.55 var(--mono);
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow: auto;
+  max-height: 24vh;
+  background: var(--old);
+}
+.find-samples pre + pre {
+  background: var(--new);
+}
+.find-samples i {
+  color: var(--muted);
+}
+.find-review .dialog-buttons span {
+  color: var(--muted);
+  font-size: 13px;
+}
+.find-review .dialog-buttons .push {
+  margin-inline-start: auto;
+}
+@media (forced-colors: active) {
+  .df-found {
+    outline: 1px dotted Highlight;
+  }
+  .df-found.current {
+    outline: 2px solid Highlight;
+  }
+}
+.df-align {
+  background: var(--panel);
+}
+.cm-content .tok-tagName,
+.cm-content .tok-attributeName {
+  color: var(--ink);
+}
+.df-pane .cm-editor:not(.cm-focused) .df-selection {
+  background: color-mix(in srgb, var(--blue) 20%, transparent);
+  box-shadow: inset 0 -1px var(--blue);
+}
+.df-pane .df-moved {
+  position: relative;
+  background-color: color-mix(in srgb, var(--df-move) 9%, var(--df-field));
+}
+.df-pane .df-moved::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 4px;
+  width: 3px;
+  background-color: var(--df-move);
+  pointer-events: none;
+}
+.df-pane .df-anchor {
+  outline: 1px dashed var(--blue);
+  outline-offset: -3px;
+}
+.df-pane .cm-content button.df-fold {
+  position: sticky;
+  left: 0;
+  width: 100%;
+  justify-content: flex-start;
+  height: var(--df-row);
+  font:
+    500 12px/1.3 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  color: var(--ink);
+  background: var(--subtle);
+  border-radius: 0;
+  padding: 0 16px;
+  gap: 10px;
+  vertical-align: top;
+}
+.df-pane .cm-content button.df-fold:before {
+  content: "↕";
+  font: 16px/1 var(--mono);
+}
+.df-pane .cm-content button.df-fold:hover {
+  background: var(--hover);
+  color: var(--blue);
+}
+.df-pane .cm-content button.df-fold:focus-visible {
+  outline-offset: -2px;
+}

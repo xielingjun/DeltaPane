@@ -1,0 +1,58 @@
+.disk-alerts {
+  flex: none;
+  min-width: 0;
+  background: var(--subtle);
+  color: var(--ink);
+  font-size: 13px;
+}
+.disk-alert,
+.disk-alert > div {
+  display: flex;
+  min-width: 0;
+  gap: 8px;
+  align-items: center;
+}
+.disk-alert {
+  padding: 4px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.disk-alert > svg,
+.disk-alert > div > strong,
+.disk-alert button {
+  flex: none;
+}
+.disk-alert button {
+  color: var(--blue);
+  gap: 5px;
+  padding-inline: 8px;
+}
+.disk-alert button svg {
+  width: 16px;
+  height: 16px;
+}
+.disk-alert > div {
+  flex: 1;
+}
+.disk-alert bdi {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.disk-alert > div > span {
+  flex: none;
+}
+@media (max-width: 1000px) {
+  .disk-alert > div {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0 8px;
+  }
+  .disk-alert bdi {
+    grid-column: 2;
+    font-size: 12px;
+  }
+}

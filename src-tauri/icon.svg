@@ -1,0 +1,51 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>DeltaPane</title>
+  <defs>
+    <linearGradient id="silver" x1="30%" y1="0%" x2="60%" y2="100%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#f6f8ff"/>
+      <stop offset="1" stop-color="#dfe7f4"/>
+    </linearGradient>
+    <linearGradient id="ruby" x1="30%" y1="0%" x2="60%" y2="100%">
+      <stop offset="0" stop-color="#ff8d68"/>
+      <stop offset="0.5" stop-color="#ff5957"/>
+      <stop offset="1" stop-color="#ea374f"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="30%" y1="0%" x2="60%" y2="100%">
+      <stop offset="0" stop-color="#499afa"/>
+      <stop offset="0.5" stop-color="#2765f4"/>
+      <stop offset="1" stop-color="#1c36ce"/>
+    </linearGradient>
+    <linearGradient id="lip" x1="25%" y1="75%" x2="66%" y2="34%">
+      <stop stop-color="white" stop-opacity=".78"/>
+      <stop offset="1" stop-color="white" stop-opacity=".4"/>
+    </linearGradient>
+    <linearGradient id="rim" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#00227c" stop-opacity=".12"/>
+    </linearGradient>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="19"/></filter>
+    <filter id="edge" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+    <path id="tile" d="M395 100H629C723 100 770 100 821 126C854 143 881 170 898 203C924 254 924 301 924 395V629C924 723 924 770 898 821C881 854 854 881 821 898C770 924 723 924 629 924H395C301 924 254 924 203 898C170 881 143 854 126 821C100 770 100 723 100 629V395C100 301 100 254 126 203C143 170 170 143 203 126C254 100 301 100 395 100Z"/>
+    <path id="page" d="M68 0H230Q247 0 260 13L347 100Q360 113 360 130V392Q360 460 292 460H68Q0 460 0 392V68Q0 0 68 0Z"/>
+    <path id="fold" d="M219 0H230Q247 0 260 13L347 100Q360 113 360 130V141Q357 124 337 124H291Q236 124 236 69V23Q236 3 219 0Z"/>
+  </defs>
+  <use xlink:href="#tile" transform="translate(0 13)" fill="#081530" opacity=".25" filter="url(#shadow)"/>
+  <use xlink:href="#tile" fill="url(#silver)" stroke="url(#rim)" stroke-width="5"/>
+  <g transform="translate(208 199) rotate(-6 180 230)">
+    <use xlink:href="#page" transform="translate(-2 19)" fill="#09174e" opacity=".28" filter="url(#shadow)"/>
+    <use xlink:href="#page" transform="translate(0 6)" fill="#0b1d62" opacity=".22" filter="url(#edge)"/>
+    <use xlink:href="#page" fill="url(#ruby)" stroke="#fff" stroke-opacity=".52" stroke-width="3"/>
+    <use xlink:href="#fold" transform="translate(-3 10)" fill="#081448" opacity=".24" filter="url(#edge)"/>
+    <use xlink:href="#fold" fill="url(#lip)"/>
+    <path d="M70 224h128" fill="none" stroke="#fff" stroke-width="58" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(456 354) rotate(6 180 230)">
+    <use xlink:href="#page" transform="translate(-2 19)" fill="#09174e" opacity=".28" filter="url(#shadow)"/>
+    <use xlink:href="#page" transform="translate(0 6)" fill="#0b1d62" opacity=".22" filter="url(#edge)"/>
+    <use xlink:href="#page" fill="url(#blue)" stroke="#fff" stroke-opacity=".52" stroke-width="3"/>
+    <use xlink:href="#fold" transform="translate(-3 10)" fill="#081448" opacity=".24" filter="url(#edge)"/>
+    <use xlink:href="#fold" fill="url(#lip)"/>
+    <path d="M106 244h148m-74 -74v148" fill="none" stroke="#fff" stroke-width="58" stroke-linecap="round"/>
+  </g>
+</svg>

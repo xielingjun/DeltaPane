@@ -1,0 +1,6 @@
+{
+  "identifier": "workspace",
+  "description": "Local comparison window with open/save pickers and close protection.",
+  "windows": ["main","compare-*"],
+  "permissions": ["core:default","dialog:allow-open","dialog:allow-save"]
+}
